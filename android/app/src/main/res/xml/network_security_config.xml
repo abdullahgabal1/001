@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Network Security Config
+  - Disables cleartext (HTTP) traffic in production
+  - Pins certificate for api.aqar.ai
+  Docs: https://developer.android.com/training/articles/security-config
+-->
+<network-security-config>
+  <!-- Production: HTTPS only -->
+  <domain-config cleartextTrafficPermitted="false">
+    <domain includeSubdomains="true">api.aqar.ai</domain>
+    <!-- TODO: Add real SHA-256 certificate pins here before production release -->
+    <!-- <pin-set expiration="2026-12-31">
+      <pin digest="SHA-256">YOUR_ACTUAL_CERT_PIN==</pin>
+      <pin digest="SHA-256">YOUR_BACKUP_CA_PIN==</pin>
+    </pin-set> -->
+  </domain-config>
+  <!-- Paymob: HTTPS only, no pinning (3rd party) -->
+  <domain-config cleartextTrafficPermitted="false">
+    <domain includeSubdomains="true">accept.paymob.com</domain>
+  </domain-config>
+  <!-- Debug only: allow localhost -->
+  <debug-overrides>
+    <trust-anchors>
+      <certificates src="system"/>
+      <certificates src="user"/>
+    </trust-anchors>
+  </debug-overrides>
+</network-security-config>

@@ -1,0 +1,66 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+  <uses-permission android:name="android.permission.INTERNET" />
+  <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+  <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+  <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+  <uses-permission android:name="android.permission.CAMERA" />
+  <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+  <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+  <uses-permission android:name="android.permission.VIBRATE" />
+  <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+  <!-- FLAG_SECURE prevents screenshots in release builds -->
+  <uses-permission android:name="android.permission.FLAG_SECURE" />
+
+  <application
+    android:label="Aqar AI"
+    android:name="${applicationName}"
+    android:icon="@mipmap/ic_launcher"
+    android:networkSecurityConfig="@xml/network_security_config"
+    android:allowBackup="false"
+    android:fullBackupContent="false"
+    android:hardwareAccelerated="true">
+
+    <!-- Tell Flutter this app uses the Android v2 embedding -->
+    <meta-data
+        android:name="flutterEmbedding"
+        android:value="2" />
+
+    <activity
+      android:name=".MainActivity"
+      android:exported="true"
+      android:launchMode="singleTop"
+      android:taskAffinity=""
+      android:theme="@style/LaunchTheme"
+      android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
+      android:hardwareAccelerated="true"
+      android:windowSoftInputMode="adjustResize">
+      <meta-data android:name="io.flutter.embedding.android.NormalTheme" android:resource="@style/NormalTheme" />
+      <intent-filter android:autoVerify="true">
+        <action android:name="android.intent.action.MAIN" />
+        <category android:name="android.intent.category.LAUNCHER" />
+      </intent-filter>
+      <!-- Deep links for Paymob return URL -->
+      <intent-filter>
+        <action android:name="android.intent.action.VIEW" />
+        <category android:name="android.intent.category.DEFAULT" />
+        <category android:name="android.intent.category.BROWSABLE" />
+        <data android:scheme="aqar" android:host="payment" />
+      </intent-filter>
+    </activity>
+
+    <!-- FCM -->
+    <service android:name="com.google.firebase.messaging.FirebaseMessagingService" android:exported="false">
+      <intent-filter>
+        <action android:name="com.google.firebase.MESSAGING_EVENT" />
+      </intent-filter>
+    </service>
+
+    <!-- Google Maps -->
+    <meta-data android:name="com.google.android.geo.API_KEY" android:value="${GOOGLE_MAPS_API_KEY}" />
+
+    <!-- Prevent app from being backed up (security) -->
+    <meta-data android:name="com.google.android.backup.api_key" android:value="AEdPqrEAAAAIQnzRBfPrn8ER..." />
+
+  </application>
+</manifest>

@@ -1,0 +1,50 @@
+android {
+    namespace "com.aqar.ai"
+    compileSdkVersion flutter.compileSdkVersion
+    ndkVersion flutter.ndkVersion
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    defaultConfig {
+        applicationId "com.aqar.ai"
+        minSdkVersion 23
+        targetSdkVersion flutter.targetSdkVersion
+        versionCode flutterVersionCode.toInteger()
+        versionName flutterVersionName
+        multiDexEnabled true
+    }
+
+    signingConfigs {
+        release {
+            // Load from environment or keystore.properties
+            keyAlias System.getenv("KEY_ALIAS") ?: "aqar"
+            keyPassword System.getenv("KEY_PASSWORD") ?: ""
+            storeFile System.getenv("STORE_FILE") ? file(System.getenv("STORE_FILE")) : null
+            storePassword System.getenv("STORE_PASSWORD") ?: ""
+        }
+    }
+
+    buildTypes {
+        debug {
+            applicationIdSuffix ".debug"
+            debuggable true
+        }
+        release {
+            signingConfig signingConfigs.release
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            // Disable debug logging
+            buildConfigField "boolean", "ENABLE_LOGGING", "false"
+        }
+    }
+}
+
+dependencies {
+    implementation 'com.google.firebase:firebase-messaging:23.4.0'
+    implementation 'com.google.android.gms:play-services-maps:18.2.0'
+    implementation 'androidx.multidex:multidex:2.0.1'
+}
